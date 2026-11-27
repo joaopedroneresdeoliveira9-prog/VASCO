@@ -1,0 +1,540 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vasco da Gama | Gigante da Colina</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101010;
+    color: white;
+}
+
+header {
+    background: #050505;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #c90020;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #e00025;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #e00025;
+}
+
+.menu {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 27px;
+}
+
+.hero {
+    min-height: 550px;
+    display: flex;
+    align-items: center;
+    padding: 60px 8%;
+    background:
+    linear-gradient(90deg, #000 10%, #0009 65%, #0005),
+    url("https://images.unsplash.com/photo-1508098682722-e99c43a406b2")
+    center/cover;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #e00025;
+}
+
+.hero p {
+    font-size: 19px;
+    line-height: 1.7;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 15px 28px;
+    background: #c90020;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: white;
+    color: black;
+}
+
+section {
+    padding: 75px 8%;
+}
+
+.section-title {
+    font-size: 34px;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title span {
+    color: #e00025;
+}
+
+.about {
+    line-height: 1.8;
+    font-size: 17px;
+    text-align: center;
+    max-width: 950px;
+    margin: auto;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: #1d1d1d;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: .3s;
+    border-bottom: 3px solid #c90020;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.card h3 {
+    color: #ed243d;
+    margin-bottom: 12px;
+}
+
+.card p {
+    line-height: 1.6;
+    color: #ddd;
+}
+
+.dark {
+    background: #080808;
+}
+
+.timeline {
+    max-width: 800px;
+    margin: auto;
+}
+
+.event {
+    padding: 20px;
+    border-left: 4px solid #d00025;
+    margin-bottom: 20px;
+    background: #1d1d1d;
+    border-radius: 5px;
+}
+
+.event h3 {
+    color: #e00025;
+    margin-bottom: 8px;
+}
+
+.titles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.trophy {
+    background: #1c1c1c;
+    padding: 25px;
+    text-align: center;
+    border-radius: 10px;
+    border: 1px solid #444;
+}
+
+.trophy h2 {
+    font-size: 35px;
+    color: #e00025;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: .3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.04);
+}
+
+footer {
+    text-align: center;
+    background: #050505;
+    padding: 35px;
+    border-top: 3px solid #c90020;
+    color: #aaa;
+}
+
+footer strong {
+    color: white;
+}
+
+@media(max-width: 750px) {
+    nav {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: #080808;
+        flex-direction: column;
+        padding: 25px;
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    .menu {
+        display: block;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero {
+        min-height: 470px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">VASCO <span>DA GAMA</span></div>
+
+    <button class="menu" onclick="abrirMenu()">☰</button>
+
+    <nav id="nav">
+        <a href="#inicio">Início</a>
+        <a href="#historia">História</a>
+        <a href="#titulos">Títulos</a>
+        <a href="#idolos">Ídolos</a>
+        <a href="#estadio">Estádio</a>
+        <a href="#galeria">Galeria</a>
+    </nav>
+</header>
+
+<!-- INÍCIO -->
+<div class="hero" id="inicio">
+    <div class="hero-content">
+        <h1>GIGANTE <span>DA COLINA</span></h1>
+
+        <p>
+        Club de Regatas Vasco da Gama.
+        Uma história marcada por tradição, conquistas,
+        superação e uma torcida apaixonada.
+        </p>
+
+        <a href="#historia" class="btn">CONHEÇA NOSSA HISTÓRIA</a>
+    </div>
+</div>
+
+<!-- HISTÓRIA -->
+<section id="historia">
+    <h2 class="section-title">NOSSA <span>HISTÓRIA</span></h2>
+
+    <div class="about">
+        <p>
+        O Club de Regatas Vasco da Gama foi fundado em
+        21 de agosto de 1898, no Rio de Janeiro.
+        Inicialmente, o clube foi criado para a prática
+        do remo, mas posteriormente também entrou no futebol.
+        </p>
+
+        <br>
+
+        <p>
+        O Vasco ficou conhecido por sua luta contra o
+        preconceito e pela inclusão de jogadores negros
+        e trabalhadores no futebol brasileiro.
+        Em 1924, o clube marcou a história com a
+        famosa Resposta Histórica.
+        </p>
+
+        <br>
+
+        <p>
+        Ao longo de sua trajetória, conquistou títulos
+        importantes e revelou grandes jogadores,
+        tornando-se um dos clubes mais tradicionais do Brasil.
+        </p>
+    </div>
+</section>
+
+<!-- LINHA DO TEMPO -->
+<section class="dark">
+    <h2 class="section-title">LINHA DO <span>TEMPO</span></h2>
+
+    <div class="timeline">
+
+        <div class="event">
+            <h3>1898 - Fundação</h3>
+            <p>Nasce o Club de Regatas Vasco da Gama,
+            inicialmente dedicado ao remo.</p>
+        </div>
+
+        <div class="event">
+            <h3>1923 - Campeonato Carioca</h3>
+            <p>O Vasco conquista seu primeiro Campeonato
+            Carioca com uma equipe histórica.</p>
+        </div>
+
+        <div class="event">
+            <h3>1924 - Resposta Histórica</h3>
+            <p>O clube se posiciona contra a exclusão
+            de atletas negros e trabalhadores.</p>
+        </div>
+
+        <div class="event">
+            <h3>1927 - São Januário</h3>
+            <p>Inauguração do estádio construído
+            com a participação dos torcedores.</p>
+        </div>
+
+        <div class="event">
+            <h3>1998 - Libertadores</h3>
+            <p>O Vasco conquista a América no ano
+            de seu centenário.</p>
+        </div>
+
+        <div class="event">
+            <h3>2000 - Copa Mercosul</h3>
+            <p>Uma das grandes conquistas internacionais
+            da história vascaína.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- TÍTULOS -->
+<section id="titulos">
+    <h2 class="section-title">SALA DE <span>TROFÉUS</span></h2>
+
+    <div class="titles">
+
+        <div class="trophy">
+            <h2>4x</h2>
+            <h3>Campeonato Brasileiro</h3>
+            <p>1974, 1989, 1997 e 2000</p>
+        </div>
+
+        <div class="trophy">
+            <h2>1x</h2>
+            <h3>Libertadores</h3>
+            <p>1998</p>
+        </div>
+
+        <div class="trophy">
+            <h2>1x</h2>
+            <h3>Copa do Brasil</h3>
+            <p>2011</p>
+        </div>
+
+        <div class="trophy">
+            <h2>1x</h2>
+            <h3>Copa Mercosul</h3>
+            <p>2000</p>
+        </div>
+
+        <div class="trophy">
+            <h2>24x</h2>
+            <h3>Campeonato Carioca</h3>
+            <p>Incluindo a conquista de 2016</p>
+        </div>
+
+        <div class="trophy">
+            <h2>1948</h2>
+            <h3>Sul-Americano de Campeões</h3>
+            <p>Primeiro grande título continental</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ÍDOLOS -->
+<section class="dark" id="idolos">
+    <h2 class="section-title">ÍDOLOS <span>HISTÓRICOS</span></h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20">
+            <div class="card-content">
+                <h3>Roberto Dinamite</h3>
+                <p>Maior artilheiro da história do Vasco
+                e um dos maiores nomes do futebol brasileiro.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2">
+            <div class="card-content">
+                <h3>Edmundo</h3>
+                <p>Atacante conhecido por sua habilidade,
+                personalidade e grandes atuações.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018">
+            <div class="card-content">
+                <h3>Juninho Pernambucano</h3>
+                <p>Ídolo vascaíno conhecido por suas
+                cobranças de falta e qualidade técnica.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974">
+            <div class="card-content">
+                <h3>Romário</h3>
+                <p>Um dos maiores atacantes da história
+                do futebol mundial e campeão pelo Vasco.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ESTÁDIO -->
+<section id="estadio">
+    <h2 class="section-title">SÃO <span>JANUÁRIO</span></h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2">
+            <div class="card-content">
+                <h3>A Casa do Vasco</h3>
+                <p>O Estádio de São Januário foi inaugurado
+                em 21 de abril de 1927 e é um dos maiores
+                símbolos da identidade vascaína.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20">
+            <div class="card-content">
+                <h3>A Força da Torcida</h3>
+                <p>São Januário representa a paixão,
+                a tradição e a união dos torcedores
+                do Gigante da Colina.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- GALERIA -->
+<section class="dark" id="galeria">
+    <h2 class="section-title">GALERIA <span>VASCAÍNA</span></h2>
+
+    <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2" alt="Estádio de futebol">
+        <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20" alt="Campo de futebol">
+        <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018" alt="Futebol">
+        <img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974" alt="Partida de futebol">
+        <img src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d" alt="Bola de futebol">
+        <img src="https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9" alt="Estádio">
+    </div>
+</section>
+
+<!-- RODAPÉ -->
+<footer>
+    <h2>VASCO <strong>DA GAMA</strong></h2>
+
+    <p>Gigante da Colina | Desde 1898</p>
+
+    <p>Site informativo criado por um torcedor.</p>
+
+    <p>© 2026 - Todos os direitos reservados.</p>
+</footer>
+
+<script>
+function abrirMenu() {
+    document.getElementById("nav").classList.toggle("active");
+}
+
+document.querySelectorAll("nav a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("nav").classList.remove("active");
+    });
+});
+</script>
+
+</body>
+</html>
